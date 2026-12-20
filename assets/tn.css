@@ -1,0 +1,79 @@
+/* Top Notch additions to style.css */
+.hero{background:linear-gradient(120deg,#7a1c3b,#b3324f)}
+#bar{background:#5e1830}
+.ph{background:linear-gradient(90deg,#5e1830,#8f2a46)}
+.part.listen .ph{background:linear-gradient(90deg,#0e6f6b,#0e8f8a)}
+.part.write .ph{background:linear-gradient(90deg,#6b4a00,#a87400)}
+.unithead{margin:26px 0 12px;padding:10px 16px;border-radius:12px;background:#fff;border-left:8px solid #b3324f;font-size:19px;color:#5e1830;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.unithead b{display:inline-block;background:#b3324f;color:#fff;border-radius:8px;padding:1px 10px;margin-right:8px}
+.part>*:not(.ph){margin-left:22px;margin-right:22px}
+.exbox{display:block;border:1.5px dashed #8f9aa6;background:#f6f8fa;border-radius:10px;padding:8px 12px;margin:14px 0 6px;color:#3d4955;font-size:16px}
+.exbox .exl{display:inline-block;background:#8f9aa6;color:#fff;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;border-radius:5px;padding:0 7px;margin-right:6px}
+.exbox u{text-decoration:none;border-bottom:2px solid #8f9aa6;font-weight:700}
+.exrow{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin:8px 0}
+.exrow .exbox{flex:1 1 220px}
+.exrow>div{flex:1 1 260px}
+.exrow p{margin:0;flex:1 1 260px}
+.pic.sm{width:150px;border-radius:8px}
+.pic.md{width:220px;border-radius:8px}
+.q.row .qb{align-items:center;gap:10px}
+.who{display:inline-block;min-width:70px;font-weight:700}
+.after{font-weight:600}
+.wordbox{display:flex;flex-wrap:wrap;gap:8px 12px;border:1.5px solid var(--navy);border-radius:10px;padding:10px 14px;margin:14px 0;background:var(--sky)}
+.wordbox span{background:#fff;border-radius:6px;padding:2px 10px;border:1px solid var(--line)}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:10px 30px}
+.two-col h4{margin:12px 0 0;color:var(--navy)}
+.dlg{border-bottom:1px dashed var(--line);padding:10px 0}
+.dl{margin:4px 0}.dl .sp{display:inline-block;width:28px;font-weight:700;color:var(--navy)}
+.gn{color:var(--navy)}
+.picgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin:14px 0}
+.pcell{border:1.5px solid var(--line);border-radius:12px;padding:10px;background:#fff;display:flex;flex-direction:column;gap:8px;align-items:center}
+.pcell .pn{align-self:flex-start;background:var(--navy);color:#fff;font-weight:700;border-radius:14px;padding:0 10px;font-size:14px}
+.pcell .pic{max-height:150px;width:auto;cursor:zoom-in}
+.pcell .pc{width:100%}
+.pcell .opts{gap:6px}
+.exans{color:#3d4955;font-size:15px}
+.sel{font:inherit;padding:4px 8px;border:2px solid var(--navy);border-radius:8px;background:#f1f7fc;min-width:70px}
+.reading{display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap;margin-top:14px}
+.reading .article{flex:1 1 380px;margin:0}
+.reading .pic.side{width:200px;border-radius:8px}
+.mapbox{text-align:center;margin:14px 0}.mapbox .pic{display:inline-block;max-width:560px;width:100%;border-radius:10px;cursor:zoom-in}
+.mapbox.sm .pic{max-width:360px}
+.qa{line-height:2.6}.qa span{font-weight:700;color:var(--navy)}
+.gapin.sm{width:90px}.gapin.xl{width:min(360px,70vw);text-align:left}
+.gapin.line{width:min(560px,100%);text-align:left}
+.part.write .q .qb{display:block}
+.gapin.ok-in{background:#e5f6ec;border-color:var(--green)}
+@media(max-width:720px){.two-col{grid-template-columns:1fr}.part>*:not(.ph){margin-left:12px;margin-right:12px}}
+
+/* PT2: a chart to fill in, and a lettered list of answers */
+table.chart{border-collapse:collapse;margin-top:12px;margin-bottom:12px;width:calc(100% - 44px);max-width:560px;table-layout:fixed}
+@media(max-width:720px){table.chart{width:calc(100% - 24px)}}
+table.chart th,table.chart td{border:1px solid #d8ccd0;padding:8px 6px;text-align:left;vertical-align:middle}
+table.chart th{background:#f6eef0;font-size:.9em}
+table.chart tr.chex td{color:#666;font-style:italic}
+table.chart th:nth-child(3),table.chart td:nth-child(3){width:28%}
+table.chart .gapin{min-width:0;width:calc(100% - 30px);max-width:170px}
+.wordbox.list{flex-direction:column;align-items:flex-start;gap:4px}
+.wordbox.list span{border:0;background:none;padding:2px 0}
+.pcell .sel+.sel{margin-left:6px}
+
+/* PT3: a weekly chart, three room boxes, a paragraph with gaps */
+table.chart.week th,table.chart.week td{text-align:center;padding:6px 2px}
+table.chart.week th:first-child,table.chart.week td:first-child{text-align:left;width:42%;padding-left:8px}
+table.chart.week th:nth-child(3),table.chart.week td:nth-child(3){width:auto}
+.rooms{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.rooms>div{border:1.5px solid var(--line);border-radius:10px;padding:8px 10px}
+.rooms h4{margin:2px 0 6px}
+@media(max-width:720px){.rooms{grid-template-columns:1fr}}
+.para{line-height:2.6}
+/* Top Notch 1: conversation sub-headings and three-picture choice rows */
+.subhead{font-weight:700;margin:16px 0 4px;color:#7a1f3d}
+.picgrid.three{grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0 8px}
+.picgrid.three .pcell{padding:6px}
+.picgrid.three .pc:empty{display:none}
+.rooms .article img.pic{max-width:150px;margin:0 auto 6px;display:block}
+/* student listening player */
+.apbox{background:#e8f5f4;border:2px solid var(--teal);border-radius:14px;padding:12px 16px;margin:14px 0}
+.aph{font-weight:700;color:var(--navy);margin-bottom:8px}
+.apb:disabled{opacity:1}

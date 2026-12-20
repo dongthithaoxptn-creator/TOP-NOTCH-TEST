@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Top Notch – Tests</title>
+<link rel="stylesheet" href="assets/style.css?v=1">
+<link rel="stylesheet" href="assets/tn.css?v=1">
+</head>
+<body>
+<div class="hero"><div class="hero-in">
+ <h1>Top Notch &ndash; Tests &amp; Practice</h1>
+ <p id="heroSub">Welcome! Please tell us who you are to begin.</p>
+</div></div>
+<main>
+ <div class="intro welcome" id="welcome" style="display:none">
+  <h1>&#128075; Welcome</h1>
+  <p>Write your full name and choose your class. Your teacher will see your results with this name.</p>
+  <div class="namebox" id="nameBox"><div class="row2">
+   <div><label for="sName">&#9998; Your full name:</label><input id="sName" type="text" maxlength="60" autocomplete="name" placeholder="e.g. Nguyen Van An"></div>
+   <div><label for="sClass">Your class:</label><span id="classField"></span></div>
+  </div><div class="nm" id="nameMsg">Please write your full name and your class.</div></div>
+  <div class="finish" style="margin:18px 0 4px"><button id="bGo">Continue &rarr;</button></div>
+ </div>
+ <div id="chooser" style="display:none">
+ <div class="hello" id="hello"></div>
+ <div id="choice">
+  <div class="choice2">
+   <a class="pickbtn exam" href="#test"><span class="ic">&#128221;</span><b>Test</b><span>Do a progress test or the final test with the code and PIN your teacher gives you. Listening first, then Language &amp; Reading, then Writing.</span></a>
+   <a class="pickbtn prac" href="#practice"><span class="ic">&#128218;</span><b>Practice</b><span>Unit practice for Top Notch Fundamentals and Top Notch 1. Coming soon.</span></a>
+  </div>
+ </div>
+ <div id="vTest" style="display:none">
+  <p class="backln"><a href="#">&larr; Back</a></p>
+  <div class="examcard" id="examcard"><div><h2>&#128221; Take a test</h2><p>Progress tests and the final test. Your teacher gives you the test code and the PIN.</p></div>
+   <div class="go"><input id="code" type="number" inputmode="numeric" min="1" placeholder="Test code"><input id="pin" type="text" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="PIN"><button id="bCode">Start &rarr;</button></div><p class="msg" id="codeMsg"></p></div>
+ </div>
+ <div id="vPractice" style="display:none">
+  <p class="backln"><a href="#">&larr; Back</a></p>
+  <div class="howto"><h3>&#128679; Practice is coming soon</h3><p>Unit quizzes, vocabulary flashcards with sound, and conversation practice for each unit will be here.</p></div>
+ </div>
+ </div>
+ <div id="qrOv"><div><span id="qrBig"></span><p>Scan with your phone camera &middot; tap to close</p></div></div>
+ <div class="join" id="join"><div class="qrbox empty" id="qrBox">QR code</div><div class="jt"><h3>&#128241; Open on your phone</h3><p>Open your phone camera and scan this QR code to open the tests.</p><p style="color:var(--mute);font-size:14px">Tip: tap the code to make it full-screen.</p><div class="url" id="qrUrl" style="display:none"></div></div></div>
+ <div id="others"></div>
+</main>
+<footer>Tests from <i>Top Notch Fundamentals</i> and <i>Top Notch 1 Assessment</i>, 3rd edition (Pearson Education). For classroom use.</footer>
+<script src="config.js?v=1"></script>
+<script src="assets/lock.js?v=1"></script>
+<script src="assets/qrcode.js"></script>
+<script>
+(function(){
+var CFG=window.TN_CONFIG||{},CLASSES=CFG.classes||[];
+function $(id){return document.getElementById(id)}
+function gl(k){try{return localStorage.getItem('tnt_'+k)||''}catch(e){return ''}}
+function gs(k,v){try{localStorage.setItem('tnt_'+k,v)}catch(e){}}
+function escH(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+var params={};location.search.replace(/^\?/,'').split('&').forEach(function(kv){var p=kv.split('=');if(p[0])params[decodeURIComponent(p[0])]=decodeURIComponent(p[1]||'')});
+/* ----- step 1: name & class ----- */
+$('classField').innerHTML=CLASSES.length
+  ?'<select id="sClass"><option value="">&ndash; choose your class &ndash;</option>'+CLASSES.map(function(c){return '<option>'+escH(c)+'</option>'}).join('')+'</select>'
+  :'<input id="sClass" type="text" maxlength="30" placeholder="e.g. TNF 1">';
+var sName=$('sName'),sClass=$('sClass');
+function clean(v){return v.replace(/\s+/g,' ').trim()}
+function showWelcome(){
+  sName.value=gl('name');sClass.value=gl('class');
+  $('welcome').style.display='';$('chooser').style.display='none';
+  $('heroSub').textContent='Welcome! Please tell us who you are to begin.';sName.focus();
+}
+function showChooser(){
+  $('welcome').style.display='none';$('chooser').style.display='';
+  $('hello').innerHTML='Hi <b>'+escH(gl('name'))+'</b> &middot; Class <b>'+escH(gl('class'))+'</b> <a href="#" id="chg">Not you? Change</a>';
+  $('chg').onclick=function(e){e.preventDefault();showWelcome()};
+  view();
+}
+function view(){
+  if($('chooser').style.display==='none')return;
+  var h=location.hash.replace('#','');
+  $('choice').style.display=(h==='practice'||h==='test')?'none':'';
+  $('vPractice').style.display=h==='practice'?'':'none';
+  $('vTest').style.display=h==='test'?'':'none';
+  $('heroSub').textContent=h==='practice'?'Practice':h==='test'?'Test: type the code and the PIN your teacher gave you.':'What would you like to do today?';
+  if(h==='test')$('code').focus();
+}
+window.addEventListener('hashchange',function(){view();window.scrollTo(0,0)});
+function go(){
+  var n=clean(sName.value),c=clean(sClass.value);
+  if(n.length<2||!c){var b=$('nameBox');b.classList.remove('err');void b.offsetWidth;b.classList.add('err');(n.length<2?sName:sClass).focus();return}
+  gs('name',n);gs('class',c);
+  if(params.next&&/^exam\.html\?code=\d+$/.test(params.next)){location.href=params.next;return}
+  showChooser();window.scrollTo(0,0);
+}
+$('bGo').onclick=go;
+/* ----- test code + PIN (checked by the Google Sheet script) ----- */
+var busy=false;
+function goCode(){
+  var c=parseInt($('code').value,10),pin=$('pin').value.replace(/\s/g,''),msg=$('codeMsg');
+  if(!c){msg.textContent='Please type the test code your teacher gave you.';$('code').focus();return}
+  if(!pin){msg.textContent='Please type the PIN your teacher gave you.';$('pin').focus();return}
+  if(busy)return;busy=true;msg.style.color='var(--mute)';msg.textContent='Checking\u2026';
+  window.PETLOCK.call({type:'start',code:c,pin:pin}).then(function(r){
+    busy=false;msg.style.color='';
+    if(!r||!r.ok){msg.textContent=r&&r.msg==='closed'?'This test is not open now. Wait until your teacher opens it.':r&&r.msg==='pin'?'The PIN is not right. Check it and try again.':r&&r.msg==='code'?'This test code does not exist. Check the code.':'Something went wrong. Please try again.';return}
+    var old=null;try{old=JSON.parse(localStorage.getItem('tnt_exs'+c)||'null')}catch(e){}
+    /* same opening as before and not finished yet: carry on with the saved answers */
+    if(!(old&&old.oid===r.oid&&localStorage.getItem('tnt_ex_'+old.token+'_phase')!=='done'))
+      localStorage.setItem('tnt_exs'+c,JSON.stringify({token:r.token,oid:r.oid,test:r.test,key:r.key,name:r.name,lmin:r.lmin,rmin:r.rmin,wmin:r.wmin}));
+    location.href='exam.html?code='+c;
+  }).catch(function(err){busy=false;msg.style.color='';msg.textContent=err&&err.message==='nourl'?'Tests are not set up yet: your teacher needs to connect the Google Sheet.':'Could not connect. Check your internet and try again.'});
+}
+$('bCode').onclick=goCode;
+$('code').addEventListener('keydown',function(e){if(e.key==='Enter')$('pin').focus()});
+$('pin').addEventListener('keydown',function(e){if(e.key==='Enter')goCode()});
+sName.addEventListener('keydown',function(e){if(e.key==='Enter')go()});
+sClass.addEventListener('keydown',function(e){if(e.key==='Enter')go()});
+if(clean(gl('name')).length>=2&&clean(gl('class'))&&!params.change)showChooser();else showWelcome();
+$('others').innerHTML=(CFG.otherSites||[]).map(function(o){return '<p class="other"><a href="'+escH(o[1])+'">&#128279; '+escH(o[0])+' &rarr;</a></p>'}).join('');
+/* QR code for this page */
+var box=$('qrBox');
+if(/^https?:$/.test(location.protocol)&&!/^(localhost|127\.)/.test(location.hostname)){
+  var u=location.href.split('#')[0].split('?')[0];
+  var qr=qrcode(0,'M');qr.addData(u);qr.make();
+  var svg=qr.createSvgTag({cellSize:4,margin:0,scalable:true});
+  box.className='qrbox';box.innerHTML=svg;$('qrBig').innerHTML=svg;
+  var el=$('qrUrl');el.textContent=u;el.style.display='inline-block';
+  box.addEventListener('click',function(){$('qrOv').classList.add('on')});
+  $('qrOv').addEventListener('click',function(){this.classList.remove('on')});
+}else{$('join').style.display='none'}
+})();
+</script>
+</body>
+</html>

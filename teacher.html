@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Top Notch – Teacher page</title>
+<link rel="stylesheet" href="assets/style.css?v=1">
+<link rel="stylesheet" href="assets/tn.css?v=1">
+<style>
+.tt{max-width:980px;margin:0 auto;padding:0 14px 40px}
+.tt .pick{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.tt .pick select{font:inherit;padding:9px 12px;border:2px solid var(--navy);border-radius:8px;font-size:18px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+.tabs button,.tabs a{font-family:inherit;font-weight:700;font-size:16px;border:2px solid var(--navy);background:#fff;color:var(--navy);border-radius:10px 10px 0 0;padding:9px 18px;cursor:pointer;text-decoration:none}
+.tabs button.on{background:var(--navy);color:#fff}
+.panel{background:#fff;border:1px solid var(--line);border-radius:0 14px 14px 14px;padding:18px 22px;margin-bottom:22px}
+.tt table{border-collapse:collapse;width:100%;background:#fff;margin-top:10px;font-size:15px}
+.tt th,.tt td{border:1px solid var(--line);padding:6px 10px;text-align:left}
+.tt th{background:var(--sky)}
+.tt tr.on td{background:#fff8e6;font-weight:700}
+.tt tr.grp td{background:var(--navy);color:#fff;font-size:14.5px;cursor:default}
+.tt td small{color:var(--mute);font-weight:400}
+.tt .pick #info{flex-basis:100%}
+.tt tr{cursor:pointer}
+.trk{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:10px 0}
+.trk b{color:var(--navy)}
+.trk audio{width:100%;margin-top:6px}
+.sp h3{margin:22px 0 4px;color:#fff;background:linear-gradient(90deg,#5e1830,#8f2a46);padding:9px 14px;border-radius:10px;font-size:18px}
+.sp h3 small{font-weight:400;opacity:.85}
+.sp h4{margin:16px 0 6px;color:var(--navy)}
+.sp .do{color:var(--mute);font-style:italic;margin:6px 0}
+.sp ol,.sp ul{margin:4px 0;padding-left:24px}
+.sp li{margin:5px 0;line-height:1.45}
+.sp .say{font-weight:600}
+.sp .pics{text-align:center;margin:10px 0}
+.sp .pics img{max-width:100%;max-height:420px;border:1px solid var(--line);border-radius:10px;cursor:zoom-in}
+#picOv{display:none;position:fixed;inset:0;background:#fff;z-index:99;align-items:center;justify-content:center;cursor:zoom-out;padding:16px}
+#picOv.on{display:flex}
+#picOv img{max-width:100%;max-height:100%}
+#login{max-width:460px;margin:30px auto;background:#fff;border:2px solid var(--navy);border-radius:16px;padding:20px 24px}
+#login h2{margin:0 0 6px;color:var(--navy)}
+#login input{font:inherit;width:100%;box-sizing:border-box;padding:10px 12px;border:2px solid var(--navy);border-radius:8px;margin:8px 0}
+#login button,.ob{background:var(--navy);color:#fff;border:0;border-radius:8px;padding:10px 18px;font-family:inherit;font-weight:700;font-size:16px;cursor:pointer}
+#login .msg{color:var(--red);font-weight:600;min-height:1.4em;margin:6px 0 0}
+#openBox{margin:14px 0 0;border-radius:12px;padding:12px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;border:2px solid var(--line);background:#f7f9fc}
+#openBox.is-open{border-color:var(--green);background:#eaf8f0}
+#openBox .st{font-size:18px;font-weight:700}
+#openBox .pin{font-size:30px;font-weight:800;letter-spacing:4px;color:#145c33;background:#fff;border:2px dashed var(--green);border-radius:10px;padding:2px 14px}
+#openBox .ob{margin-left:auto}
+#openBox .ob.close{background:var(--red)}
+#openBox small{color:var(--mute);flex-basis:100%}
+.tt td .on-badge{color:#145c33;font-weight:700}
+.tt td button{font-family:inherit;font-weight:600;font-size:14px;border-radius:6px;border:1px solid var(--navy);background:#fff;color:var(--navy);padding:3px 10px;cursor:pointer}
+.who{float:right;font-size:14px;color:var(--mute)}
+.sp .exp{color:#145c33;font-size:14.5px}
+.rub{border-collapse:collapse;margin:8px 0}.rub td,.rub th{border:1px solid var(--line);padding:5px 10px}
+</style>
+</head>
+<body>
+<div class="hero"><div class="hero-in"><h1>Teacher page</h1><p>Choose the test code. Open it, give students the code and PIN, then do the Speaking test with each student.</p></div></div>
+<main class="tt">
+ <div id="login" style="display:none"><h2>&#128274; Teacher login</h2><p>Type the teacher password (the one written in your Google Sheet script).</p>
+  <input id="tpw" type="password" autocomplete="current-password" placeholder="Teacher password"><button id="bLogin">Log in</button><p class="msg" id="loginMsg"></p></div>
+ <div id="main" style="display:none">
+ <div class="intro">
+  <p class="who"><a href="#" id="bLogout">Log out</a></p>
+  <div class="pick"><label for="sel"><b>Test code:</b></label> <select id="sel"></select><span id="info"></span></div>
+  <div id="openBox"></div>
+  <div class="tabs"><button id="tL" class="on">&#127911; Listening audio</button><button id="tS">&#127908; Speaking test</button><a id="aWhole" href="#" target="_blank">&#128214; See the whole test (with answers)</a></div>
+  <div class="panel" id="lPanel"></div>
+  <div class="panel sp" id="sPanel" style="display:none"></div>
+  <h2>All test codes</h2>
+  <p class="hint">Code numbers: first digit = course (<b>1</b> = Top Notch Fundamentals, <b>2</b> = Top Notch 1), second digit = progress test (<b>9</b> = final test).
+  Each progress test is made from the Unit General Tests of the units taught (Top Notch Assessment). Click a row to open that code.</p>
+  <div id="all"></div>
+  <h2>How a test works</h2>
+  <ol>
+   <li>Choose the code above and press <b>Open this test</b>. You get a PIN. Write the code and the PIN on the board.</li>
+   <li>Students open the website, press <b>Test</b> and type the code and the PIN.</li>
+   <li><b>Listening first.</b> Each student plays the recordings on their own device, so <b>students need headphones</b>. Each recording can be played <b>twice</b> at most, with no pausing or skipping. The plays are saved, so reloading the page does not give extra plays.</li>
+   <li><b>Every test is mixed.</b> Students see no unit names, and each student gets the exercises in their own random order, numbered 1, 2, 3&hellip; on their screen (a reload keeps the same order). Each recording stays with its own questions. Your sheet and <b>See the whole test</b> use the fixed numbers and still show the units, so &ldquo;Wrong: 40&rdquo; means question 40 on the answer page. In the finals, the listening parts share one recording, so they stay together in the book&rsquo;s order.</li>
+   <li><b>Language &amp; Reading</b> starts when students press &ldquo;I&rsquo;ve finished my Listening&rdquo;, or when the Listening time is up. Then <b>Writing</b>.</li>
+   <li>The result goes to your Google Sheet (tab <b>Fundamentals tests</b> or <b>Top Notch 1 tests</b>). Type your Writing and Speaking marks (0&ndash;2 for each point of the rubric) in the blue columns: the sheet works out Writing /15, Speaking /10 and the TOTAL /100.</li>
+   <li>Students must stay on the test page. If they open another tab or app, close or reload the page, or open the test in a second tab, they see a warning, and the last columns of the sheet show how often and for how long (those rows are red).</li>
+  </ol>
+ </div>
+ </div>
+</main>
+<div id="picOv"><img alt=""></div>
+<script src="config.js?v=1"></script>
+<script src="assets/lock.js?v=1"></script>
+<script>
+(function(){
+'use strict';
+function $(id){return document.getElementById(id)}
+function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+/* ---- login: the test codes, the speaking tests of the test books and the PINs come from the Google Sheet script ---- */
+function pw(){try{return localStorage.getItem('tnt_tpw')||''}catch(e){return ''}}
+function showLogin(msg){$('login').style.display='';$('main').style.display='none';$('loginMsg').textContent=msg||'';$('tpw').focus()}
+function login(p){
+  if(!(window.TN_CONFIG||{}).sheetUrl){showLogin('The Google Sheet is not connected yet: paste its web address into config.js (sheetUrl).');return}
+  $('loginMsg').style.color='var(--mute)';$('loginMsg').textContent='Checking\u2026';
+  PETLOCK.call({type:'teacher',action:'login',pw:p}).then(function(r){
+    $('loginMsg').style.color='';
+    if(!r||!r.ok){try{localStorage.removeItem('tnt_tpw')}catch(e){}
+      showLogin(r&&r.msg==='nopw'?'No teacher password has been set yet. Write one in the Google Sheet script (TEACHER_PASSWORD) and deploy a new version.':r&&r.msg==='pw'?'That password is not right.':'Something went wrong. Please try again.');return}
+    try{localStorage.setItem('tnt_tpw',p)}catch(e){}
+    $('login').style.display='none';$('main').style.display='';start(r);
+  }).catch(function(){showLogin('Could not connect to the Google Sheet. Check your internet and try again.')});
+}
+$('bLogin').onclick=function(){var p=$('tpw').value;if(p)login(p)};
+$('tpw').addEventListener('keydown',function(e){if(e.key==='Enter')$('bLogin').click()});
+$('bLogout').onclick=function(e){e.preventDefault();try{localStorage.removeItem('tnt_tpw')}catch(err){}location.reload()};
+if(pw())login(pw());else showLogin();
+
+function start(R){
+var EX=R.exams,TS=R.tests||{},OPEN=R.open||{},SKEW=(R.now||Date.now())-Date.now();
+var codes=Object.keys(EX).map(Number).sort(function(a,b){return a-b}),sel=$('sel'),tab='L';
+var CN={TNF:'Top Notch Fundamentals',TN1:'Top Notch 1'};
+function grp(e){return CN[e.course]||e.course}
+var og=null,lastG='';
+codes.forEach(function(c){var e=EX[c];
+  if(grp(e)!==lastG){lastG=grp(e);og=document.createElement('optgroup');og.label=lastG;sel.appendChild(og)}
+  var o=document.createElement('option');o.value=c;o.textContent=c+' \u00b7 '+e.name;og.appendChild(o)});
+var m=/[?&]code=(\d+)/.exec(location.search);if(m&&EX[+m[1]])sel.value=m[1];
+
+function listening(c){var e=EX[c],t=TS[e.test]||{},h='<p>Students play these recordings themselves, at most twice each. Use this page only if a student has no headphones or the class listens together; then play each recording <b>twice</b>, in this order.</p>';
+  (t.audio||[]).forEach(function(a){h+='<div class="trk"><b>'+esc(a[1])+'</b><audio controls preload="none" src="audio/'+a[0]+'.m4a"></audio></div>'});
+  return h}
+
+function speaking(c){var t=TS[EX[c].test]||{},d=t.speaking;
+  if(!d)return '<p>No Speaking test for this code.</p>';
+  var h='<p>'+esc(d.intro)+'</p>';
+  d.units.forEach(function(u){
+    h+='<h3>'+esc(u.title)+'</h3>'+(u.img?'<p><img src="'+esc(u.img)+'" alt="Picture for the speaking test" style="max-width:100%;border-radius:8px;border:1px solid #ddd"></p>':'')+'<p class="do">'+esc(u.do)+'</p><ol>'+u.items.map(function(q,i){
+      return '<li><span class="say">'+esc(q)+'</span>'+(u.expect[i]?'<br><span class="exp">Possible answer: '+esc(u.expect[i])+'</span>':'')+'</li>'}).join('')+'</ol>'});
+  h+='<h3>Marking <small>(Top Notch Assessment rubric)</small></h3><p>Give 0, 1 or 2 for each point and type them in the blue columns of the sheet. Speaking = total /10.</p>'
+   +'<table class="rub"><tr><th>Appropriate</th><td>Responds to the question with a reasonable answer.</td></tr><tr><th>Complete</th><td>Suitable amount of detail; varied vocabulary.</td></tr>'
+   +'<tr><th>Fluent</th><td>Responds with ease and confidence; not halting.</td></tr><tr><th>Intelligible</th><td>Speaks clearly; easy to understand.</td></tr>'
+   +'<tr><th>Accurate</th><td>Grammatically correct; uses expressions appropriately.</td></tr></table>'
+   +'<p class="hint">0 = unable to function &middot; 1 = satisfies somewhat &middot; 2 = meets or exceeds. Writing uses Appropriate, Complete, Accurate (0&ndash;2 each); the sheet multiplies by 2.5 (max 15).</p>';
+  return h}
+
+function table(c){var h='<table><tr><th>Code</th><th>Test</th><th>Minutes (L / L&amp;R / W)</th><th>Open now?</th></tr>';
+  var g='';
+  codes.forEach(function(x){var e=EX[x],o=OPEN[x];
+    if(grp(e)!==g){g=grp(e);h+='<tr class="grp"><td colspan="4"><b>'+esc(g)+'</b></td></tr>'}
+    h+='<tr data-c="'+x+'"'+(x===c?' class="on"':'')+'><td>'+x+'</td><td>'+esc(e.name)+'</td><td>'+e.lmin+' / '+e.rmin+' / '+e.wmin+'</td>'
+    +'<td>'+(o?'<span class="on-badge">Open &middot; PIN '+o.pin+'</span>':'<button data-open="'+x+'">Open</button>')+'</td></tr>'});
+  return h+'</table>'}
+
+/* ---- open / close a test code ---- */
+function hm(t){return new Date(t-SKEW).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}
+function paintOpen(){
+  var c=+sel.value,o=OPEN[c],b=$('openBox');
+  b.className=o?'is-open':'';
+  b.innerHTML=o
+    ?'<span class="st">&#128994; Test code '+c+' is OPEN</span><span>PIN: <span class="pin">'+o.pin+'</span></span><span>Closes by itself at <b>'+hm(o.until)+'</b></span><button class="ob close" id="bClose">Close it now</button><small>Write the code and the PIN on the board. Students type both on the Test page. Students who already started can still finish and send their test after you close it.</small>'
+    :'<span class="st">&#128308; Test code '+c+' is closed</span><span>Students cannot start it.</span><button class="ob" id="bOpen">&#128275; Open this test</button><small>When you open it you get a new PIN. It stays open for 3 hours, or until you close it.</small>';
+  var bo=$('bOpen'),bc=$('bClose');
+  if(bo)bo.onclick=function(){act('open',c)};
+  if(bc)bc.onclick=function(){if(confirm('Close test code '+c+'? Students who have not started yet will not be able to start.'))act('close',c)};
+  $('all').innerHTML=table(c);
+}
+function act(a,c){
+  $('openBox').querySelectorAll('button').forEach(function(x){x.disabled=true});
+  PETLOCK.call({type:'teacher',action:a,code:c,pw:pw()}).then(function(r){
+    if(!r||!r.ok){alert(r&&r.msg==='pw'?'Your password has changed. Please log in again.':'Something went wrong. Please try again.');if(r&&r.msg==='pw'){localStorage.removeItem('tnt_tpw');location.reload()}return}
+    OPEN=r.open||{};SKEW=(r.now||Date.now())-Date.now();paintOpen();
+  }).catch(function(){alert('Could not connect to the Google Sheet. Please try again.');paintOpen()});
+}
+function refresh(){PETLOCK.call({type:'teacher',action:'status',pw:pw()}).then(function(r){if(r&&r.ok){OPEN=r.open||{};SKEW=(r.now||Date.now())-Date.now();paintOpen()}}).catch(function(){})}
+setInterval(refresh,30000);
+
+function show(){var c=+sel.value,e=EX[c];
+  $('info').innerHTML='<b>'+esc(e.name)+'</b> &middot; Listening '+e.lmin+' min, Language &amp; Reading '+e.rmin+' min, Writing '+e.wmin+' min, then Speaking (one student at a time).';
+  $('lPanel').innerHTML=listening(c);$('sPanel').innerHTML=speaking(c);paintOpen();
+  $('aWhole').href='preview.html?code='+c;
+  try{history.replaceState(null,'','?code='+c)}catch(err){}}
+function setTab(t){tab=t;$('tL').className=t==='L'?'on':'';$('tS').className=t==='S'?'on':'';
+  $('lPanel').style.display=t==='L'?'':'none';$('sPanel').style.display=t==='S'?'':'none'}
+sel.onchange=show;$('tL').onclick=function(){setTab('L')};$('tS').onclick=function(){setTab('S')};
+$('all').onclick=function(ev){var ob=ev.target.closest('button[data-open]');if(ob){var x=+ob.getAttribute('data-open');sel.value=x;show();act('open',x);return}
+  var tr=ev.target.closest('tr[data-c]');if(tr){sel.value=tr.getAttribute('data-c');show();window.scrollTo(0,0)}};
+$('sPanel').onclick=function(ev){if(ev.target.tagName==='IMG'){var o=$('picOv');o.querySelector('img').src=ev.target.src;o.className='on'}};
+$('picOv').onclick=function(){this.className=''};
+show();
+}
+})();
+</script>
+</body>
+</html>
