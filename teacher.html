@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Top Notch – Teacher page</title>
+<title>Top Notch – Teacher page</title><link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png"><link rel="icon" href="favicon-16.png" sizes="16x16" type="image/png"><link rel="icon" href="favicon-64.png" sizes="64x64" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="assets/style.css?v=1">
 <link rel="stylesheet" href="assets/tn.css?v=1">
 <style>
@@ -58,7 +58,7 @@
 </style>
 </head>
 <body>
-<div class="hero"><div class="hero-in"><h1>Teacher page</h1><p>Choose the test code. Open it, give students the code and PIN, then do the Speaking test with each student.</p></div></div>
+<div class="hero"><div class="hero-in"><h1>Teacher page</h1><p>Choose the test code. Do the Speaking test with each student first, then open the code and give students the code and PIN for Listening, Language &amp; Reading and Writing.</p></div></div>
 <main class="tt">
  <div id="login" style="display:none"><h2>&#128274; Teacher login</h2><p>Type the teacher password (the one written in your Google Sheet script).</p>
   <input id="tpw" type="password" autocomplete="current-password" placeholder="Teacher password"><button id="bLogin">Log in</button><p class="msg" id="loginMsg"></p></div>
@@ -139,7 +139,7 @@ function speaking(c){var t=TS[EX[c].test]||{},d=t.speaking;
   d.units.forEach(function(u){
     h+='<h3>'+esc(u.title)+'</h3>'+(u.img?'<p><img src="'+esc(u.img)+'" alt="Picture for the speaking test" style="max-width:100%;border-radius:8px;border:1px solid #ddd"></p>':'')+'<p class="do">'+esc(u.do)+'</p><ol>'+u.items.map(function(q,i){
       return '<li><span class="say">'+esc(q)+'</span>'+(u.expect[i]?'<br><span class="exp">Possible answer: '+esc(u.expect[i])+'</span>':'')+'</li>'}).join('')+'</ol>'});
-  h+='<h3>Marking <small>(Top Notch Assessment rubric)</small></h3><p>Give 0, 1 or 2 for each point and type them in the blue columns of the sheet. Speaking = total /10.</p>'
+  h+='<h3>Marking <small>(Top Notch Assessment rubric)</small></h3><p>Give 0, 1 or 2 for each point. Speaking comes first, so note the marks on paper; a student&rsquo;s row appears in the sheet when they submit the test, then type the marks in the blue columns. Speaking = total /10.</p>'
    +'<table class="rub"><tr><th>Appropriate</th><td>Responds to the question with a reasonable answer.</td></tr><tr><th>Complete</th><td>Suitable amount of detail; varied vocabulary.</td></tr>'
    +'<tr><th>Fluent</th><td>Responds with ease and confidence; not halting.</td></tr><tr><th>Intelligible</th><td>Speaks clearly; easy to understand.</td></tr>'
    +'<tr><th>Accurate</th><td>Grammatically correct; uses expressions appropriately.</td></tr></table>'
@@ -178,7 +178,7 @@ function refresh(){PETLOCK.call({type:'teacher',action:'status',pw:pw()}).then(f
 setInterval(refresh,30000);
 
 function show(){var c=+sel.value,e=EX[c];
-  $('info').innerHTML='<b>'+esc(e.name)+'</b> &middot; Listening '+e.lmin+' min, Language &amp; Reading '+e.rmin+' min, Writing '+e.wmin+' min, then Speaking (one student at a time).';
+  $('info').innerHTML='<b>'+esc(e.name)+'</b> &middot; Speaking first (one student at a time), then Listening '+e.lmin+' min, Language &amp; Reading '+e.rmin+' min, Writing '+e.wmin+' min.';
   $('lPanel').innerHTML=listening(c);$('sPanel').innerHTML=speaking(c);paintOpen();
   $('aWhole').href='preview.html?code='+c;
   try{history.replaceState(null,'','?code='+c)}catch(err){}}
