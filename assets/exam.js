@@ -1,5 +1,5 @@
 /* Top Notch – TEST mode (exam.html?code=N).
-   Listening first (each student plays the recordings on their own device, at most twice each), then Language & Reading, then Writing. The minutes for each phase
+   Listening first (each student plays the recordings on their own device, once each by default: the recordings already repeat every conversation), then Language & Reading, then Writing. The minutes for each phase
    come with the test code. The test is locked: the student types the code + PIN on the home page, the Google Sheet
    script checks them and gives the key to open the encrypted test (tests/locked/tN.dat). The script also marks the
    test, so no answers are here.
@@ -16,7 +16,7 @@ var CODE=parseInt(qs.code,10),SES=null;
 try{SES=JSON.parse(localStorage.getItem('tnt_exs'+CODE)||'null')}catch(e){}
 var app=$('#app');
 if(!SES||!SES.token){location.replace('index.html#test');return}
-var MAXP=Math.max(1,+(CFG.maxPlays||2));
+var MAXP=Math.max(1,+(CFG.maxPlays||1)),PLAYTXT=MAXP===1?'once':MAXP+' times';
 var L_MIN=SES.lmin||25,R_MIN=SES.rmin||60,W_MIN=SES.wmin||20,MS={listen:L_MIN*60000,read:R_MIN*60000,write:W_MIN*60000};
 function gl(k){try{return (localStorage.getItem('tnt_'+k)||'').replace(/\s+/g,' ').trim()}catch(e){return ''}}
 if(!gl('name')||!gl('class')){location.replace('index.html?next='+encodeURIComponent('exam.html?code='+CODE));return}
@@ -91,7 +91,7 @@ app.innerHTML='<div id="bar"><div class="bar-in"><div class="brand"><a class="ho
  +'<div class="intro" id="intro"><h1>'+escH(TNAME)+' <span class="mode">Test code '+CODE+'</span></h1>'
  +'<div class="student">&#128100; <span>Student: <b>'+escH(NAME)+'</b> &middot; Class: <b>'+escH(CLASS)+'</b></span><a href="index.html?change=1">Not you? Change</a></div>'
  +'<div class="exparts three"><div class="expart l"><b>1. Listening</b><span>'+L_MIN+' minutes</span></div><div class="expart"><b>2. Language &amp; Reading</b><span>Vocabulary, grammar, reading &middot; '+R_MIN+' minutes</span></div><div class="expart w"><b>3. Writing</b><span>'+W_MIN+' minutes</span></div></div>'
- +'<ul><li><b>Listening comes first.</b> You play the recordings yourself, so <b>put on your headphones</b> before you start. You can play each recording <b>'+MAXP+' times</b> at most. You cannot pause it or skip forward, so read the questions before you press play.</li>'
+ +'<ul><li><b>Listening comes first.</b> You play the recordings yourself, so <b>put on your headphones</b> before you start. Each recording plays <b>'+PLAYTXT+'</b> only'+(MAXP===1?' (every conversation in it is said twice)':'')+'. Once it starts, it plays to the end: you cannot pause, stop or skip it, and you cannot start another recording at the same time. Read the questions first, then press play.</li>'
  +'<li>The '+L_MIN+'-minute countdown starts when you press <b>Start the test</b>.</li>'
  +'<li>When you finish the Listening, press <b>I&rsquo;ve finished my Listening</b>. When the time is over, the next part starts by itself. You cannot go back.</li>'
  +'<li>Language &amp; Reading has '+R_MIN+' minutes, then Writing has '+W_MIN+' minutes. You can move on early.</li>'
@@ -145,23 +145,27 @@ function mmss(t){t=Math.max(0,Math.floor(t||0));return Math.floor(t/60)+':'+('0'
     at.parentNode.insertBefore(box,at.nextSibling&&at.classList.contains('unithead')?at.nextSibling:at);
   });
   $$('.lnote',lw).forEach(function(n){n.innerHTML='<span class="ico">&#127911;</span><div><b>'+(MIXED?'Use the recording player above':'Use the player at the top of this unit')+'</b>'
-    +'<span>You can play the recording '+MAXP+' times. Listen once and answer, then listen again and check.</span></div>'});
+    +'<span>'+(MAXP===1?'The recording plays once, and each conversation is said twice in it. Read the questions, then press play. It cannot be paused or skipped.'
+      :'You can play the recording '+MAXP+' times. It cannot be paused or skipped.')+'</span></div>'});
 })();
 var players=$$('.apbox').map(function(box){
   var n=box.getAttribute('data-n'),au=$('audio',box),btn=$('.apb',box),pbar=$('.apbar i',box),cur=$('.apc',box),left=$('.apl',box);
   var k='plays_'+n,used=+load(k)||0,playing=false,lastT=0;
   function ui(){
     var rem=Math.max(0,MAXP-used);
-    btn.disabled=playing||rem<=0||PHASE!=='listen';
+    var other=players.some(function(o){return o.box!==box&&o.isPlaying()});
+    btn.disabled=playing||other||rem<=0||PHASE!=='listen';
     btn.innerHTML=playing?'&#9835;':(rem<=0?'&#10003;':'&#9654;');
     box.classList.toggle('used',rem<=0&&!playing);
-    left.innerHTML=playing?'Playing now &ndash; play '+used+' of '+MAXP:rem<=0?'You have played this recording '+MAXP+' times':'Plays left: <b>'+rem+'</b>';
+    left.innerHTML=playing?'Playing now &ndash; it plays to the end'+(MAXP>1?' (play '+used+' of '+MAXP+')':'')
+      :rem<=0?'You have played this recording'+(MAXP>1?' '+MAXP+' times':'')
+      :other?'Wait: another recording is playing':MAXP===1?'Press play when you are ready (<b>once only</b>)':'Plays left: <b>'+rem+'</b>';
   }
   function tickUI(){var d=au.duration||0;pbar.style.width=d?(au.currentTime/d*100)+'%':'0';cur.textContent=mmss(au.currentTime)+' / '+(d?mmss(d):'--:--')}
   btn.addEventListener('click',function(){
     if(playing||used>=MAXP||PHASE!=='listen')return;
-    players.forEach(function(o){if(o.box!==box)o.stop()});
-    used++;store(k,String(used));au.currentTime=0;lastT=0;playing=true;ui();
+    if(players.some(function(o){return o.box!==box&&o.isPlaying()}))return;
+    used++;store(k,String(used));au.currentTime=0;lastT=0;playing=true;players.forEach(function(o){o.ui()});
     var pr=au.play();if(pr&&pr.catch)pr.catch(function(){playing=false;used--;store(k,String(used));ui();
       say('&#9888;&#65039; The recording could not start. Check your sound and press play again.')});
   });
@@ -169,11 +173,14 @@ var players=$$('.apbox').map(function(box){
   au.addEventListener('loadedmetadata',tickUI);
   au.addEventListener('seeking',function(){if(playing&&Math.abs(au.currentTime-lastT)>1.5)au.currentTime=lastT});
   au.addEventListener('pause',function(){if(playing&&!au.ended&&PHASE==='listen'){var p=au.play();if(p&&p.catch)p.catch(function(){})}});
-  au.addEventListener('ended',function(){playing=false;tickUI();ui()});
-  ui();tickUI();
-  return {box:box,ui:ui,stop:function(){if(playing){playing=false;au.pause();ui()}}};
+  au.addEventListener('ended',function(){playing=false;tickUI();players.forEach(function(o){o.ui()})});
+  /* a phone may pause the sound when the student switches app: carry on when they come back */
+  document.addEventListener('visibilitychange',function(){if(!document.hidden&&playing&&au.paused&&!au.ended&&PHASE==='listen'){var p=au.play();if(p&&p.catch)p.catch(function(){})}});
+  tickUI();
+  return {box:box,ui:ui,isPlaying:function(){return playing},stop:function(){if(playing){playing=false;au.pause();ui()}}};
 });
-function audioPhase(){players.forEach(function(p){if(PHASE!=='listen')p.stop();p.ui()})}
+players.forEach(function(p){p.ui()});
+function audioPhase(){players.forEach(function(p){if(PHASE!=='listen')p.stop()});players.forEach(function(p){p.ui()})}
 
 /* ---------- phases & timer ---------- */
 var clock=$('#clock'),prog=$('#prog'),bar=$('#prog i'),banner=$('#banner');
