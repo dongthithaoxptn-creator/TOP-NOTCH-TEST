@@ -77,3 +77,11 @@ table.chart.week th:nth-child(3),table.chart.week td:nth-child(3){width:auto}
 .apbox{background:#e8f5f4;border:2px solid var(--teal);border-radius:14px;padding:12px 16px;margin:14px 0}
 .aph{font-weight:700;color:var(--navy);margin-bottom:8px}
 .apb:disabled{opacity:1}
+/* school logo in the page header */
+.hero-in.brand{display:flex;align-items:center;gap:18px}
+.hero .logo{flex:0 0 auto;width:86px;height:86px;border-radius:18px;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.hero .logo img{width:74px;height:auto;display:block}
+.hero .dept{font-size:13px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;opacity:.85;margin-bottom:4px}
+@media(max-width:600px){.hero-in.brand{gap:12px}.hero .logo{width:60px;height:60px;border-radius:13px}.hero .logo img{width:52px}.hero .dept{font-size:11px;letter-spacing:.8px}.hero h1{font-size:22px}}
+.intro .brandline{display:flex;align-items:center;gap:10px;margin-bottom:10px;font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#5e1830}
+.intro .brandline img{width:40px;height:auto}
